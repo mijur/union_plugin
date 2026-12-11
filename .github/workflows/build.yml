@@ -5,6 +5,8 @@ on:
     branches: ['**']
     tags: ['v*']
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -42,10 +44,11 @@ jobs:
           path: pkg/
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: LaresDialogFix ${{ github.ref_name }}
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          name: LaresDialogFix ${{ github.event.release.tag_name || github.ref_name }}
           body_path: dist/RELEASE_NOTES.md
           files: |
             LaresDialogFix.zip
