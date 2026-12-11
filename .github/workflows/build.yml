@@ -1,0 +1,33 @@
+name: Build LaresDialogFix
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build (G2A Release | x86)
+        run: msbuild UnionProject.sln /m /p:Configuration="G2A Release" /p:Platform=x86
+
+      - name: Collect output
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/System/Autorun | Out-Null
+          $dll = Get-ChildItem -Recurse -Filter LaresDialogFix.dll | Select-Object -First 1
+          if (-not $dll) { throw "LaresDialogFix.dll not found" }
+          Copy-Item $dll.FullName dist/System/Autorun/
+          Copy-Item README.md dist/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaresDialogFix
+          path: dist/
