@@ -2,8 +2,13 @@ name: Build LaresDialogFix
 
 on:
   push:
+    branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -17,17 +22,31 @@ jobs:
       - name: Build (G2A Release | x86)
         run: msbuild UnionProject.sln /m /p:Configuration="G2A Release" /p:Platform=x86
 
-      - name: Collect output
+      - name: Package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path dist/System/Autorun | Out-Null
           $dll = Get-ChildItem -Recurse -Filter LaresDialogFix.dll | Select-Object -First 1
           if (-not $dll) { throw "LaresDialogFix.dll not found" }
-          Copy-Item $dll.FullName dist/System/Autorun/
-          Copy-Item README.md dist/
+          # Layout mirrors the game folder: unpack the ZIP straight into "Gothic II\"
+          New-Item -ItemType Directory -Force -Path pkg/System/Autorun | Out-Null
+          Copy-Item $dll.FullName pkg/System/Autorun/
+          Copy-Item dist/INSTALACJA.txt pkg/
+          Copy-Item README.md pkg/LaresDialogFix_README.md
+          Compress-Archive -Path pkg/* -DestinationPath LaresDialogFix.zip -Force
+          Copy-Item $dll.FullName LaresDialogFix.dll
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: LaresDialogFix
-          path: dist/
+          path: pkg/
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: LaresDialogFix ${{ github.ref_name }}
+          body_path: dist/RELEASE_NOTES.md
+          files: |
+            LaresDialogFix.zip
+            LaresDialogFix.dll

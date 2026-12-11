@@ -34,17 +34,13 @@ skrypty, na przykład modyfikację albo „nieoficjalną łatkę”, w której t
 
 ## Instalacja
 
-1. Zainstaluj **Union 1.0m** (oraz zalecany przez Union pakiet poprawek).
-2. Pobierz `LaresDialogFix.dll`: z zakładki **Actions** tego repozytorium
-   (artefakt *LaresDialogFix*) albo zbuduj sam (patrz niżej).
-3. Skopiuj `LaresDialogFix.dll` do folderu gry:
-   ```
-   Gothic II\System\Autorun\LaresDialogFix.dll
-   ```
-   (Folder `Autorun` utwórz, jeśli go nie ma.) Możesz też spakować plik do archiwum
-   `.vdf`/`.mod` (np. GothicVDFS) ze ścieżką `System\Autorun\LaresDialogFix.dll` i wrzucić je do `Gothic II\Data\`.
-4. Uruchom grę i wczytaj zapis. W konsoli Union (jeśli jest włączona) pojawi się
-   `LaresDialogFix: aktywny.`
+1. Zainstaluj **Union 1.0m**.
+2. Z zakładki **Releases** tego repozytorium pobierz **`LaresDialogFix.zip`**.
+3. Rozpakuj go bezpośrednio do folderu gry (`...\steamapps\common\Gothic II\`).
+   Plik trafi do `Gothic II\System\Autorun\LaresDialogFix.dll`.
+4. Uruchom grę i wczytaj zapis. W konsoli Union pojawi się `LaresDialogFix: aktywny.`
+
+Aby odinstalować, usuń `System\Autorun\LaresDialogFix.dll`.
 
 ### Wskazówki do gry na starym zapisie
 
@@ -70,6 +66,8 @@ msbuild UnionProject.sln /m /p:Configuration="G2A Release" /p:Platform=x86
 ```
 
 Każdy push na GitHub buduje DLL automatycznie (GitHub Actions, `.github/workflows/build.yml`).
+Wypchnięcie taga `v*` (np. `git tag v1.0.1 && git push origin v1.0.1`) dodatkowo tworzy
+GitHub Release z gotowym `LaresDialogFix.zip`.
 
 ## Pliki
 

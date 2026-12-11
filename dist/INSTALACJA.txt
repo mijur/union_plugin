@@ -1,0 +1,18 @@
+LaresDialogFix - poprawka dialogow Laresa (Gothic II: Noc Kruka, Union 1.0m)
+=============================================================================
+
+Wymagania:
+  - Gothic II: Noc Kruka 2.6 (np. polska wersja ze Steam)
+  - Union 1.0m
+
+Instalacja:
+  1. Rozpakuj to archiwum bezposrednio do folderu gry, np.:
+       C:\Program Files (x86)\Steam\steamapps\common\Gothic II\
+     Plik powinien trafic do:
+       Gothic II\System\Autorun\LaresDialogFix.dll
+  2. Uruchom gre i wczytaj zapis (dziala tez na starych zapisach).
+
+Odinstalowanie:
+  Usun plik System\Autorun\LaresDialogFix.dll. Zapisy pozostaja sprawne.
+
+Szczegoly: LaresDialogFix_README.md
