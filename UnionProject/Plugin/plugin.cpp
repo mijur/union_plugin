@@ -43,6 +43,11 @@ namespace LaresFix {
   // ---------------------------------------------------------------------------
   //  Dostep do skryptow
   // ---------------------------------------------------------------------------
+  static bool NameIs( const zSTRING& a, const char* b ) {
+    const char* raw = a.ToChar();
+    return raw && b && _stricmp( raw, b ) == 0;
+  }
+
   static zCPar_Symbol* Sym( const char* name ) {
     if( !parser )
       return Null;
@@ -124,7 +129,7 @@ namespace LaresFix {
       return Null;
     for( zCListSort<oCInfo>* node = man->infoList.next; node; node = node->next ) {
       oCInfo* info = node->data;
-      if( info && info->name == name )
+      if( info && NameIs( info->name, name ) )
         return info;
     }
     return Null;
@@ -284,17 +289,17 @@ namespace LaresFix {
     if( !self )
       self = GetLares();
 
-    if( n == "DIA_LARES_GONOW" )                              return Cond_GoNow();
-    if( n == "DIA_LARES_GUIDE" )                              return Cond_Guide( self );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTALINTER1" )          return Cond_PortalStage( self, 1, "NW_CITY_TO_FOREST_11" );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER" )     return Cond_PortalStage( self, 2, "NW_TAVERN_TO_FOREST_02" );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER2" )    return Cond_PortalStage( self, 3, "NW_TAVERNE_TROLLAREA_14" );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTALINTER2" )          return Cond_PortalStage( self, 4, "NW_TROLLAREA_PATH_58" );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER3" )    return Cond_PortalStage( self, 5, "NW_TROLLAREA_PATH_47" );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER4" )    return Cond_PortalStage( self, 6, "NW_TROLLAREA_RUINS_02" );
-    if( n == "DIA_ADDON_LARES_ARRIVEDPORTAL" )                return Cond_PortalStage( self, 7, "NW_TROLLAREA_RUINS_41" );
-    if( n == "DIA_ADDON_LARES_GOFORESTPRE" )                  return Cond_GoForestPre( self );
-    if( n == "DIA_ADDON_LARES_GOFOREST" )                     return Cond_GoForest( self );
+    if( NameIs( n, "DIA_LARES_GONOW" ) )                              return Cond_GoNow();
+    if( NameIs( n, "DIA_LARES_GUIDE" ) )                              return Cond_Guide( self );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTALINTER1" ) )          return Cond_PortalStage( self, 1, "NW_CITY_TO_FOREST_11" );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER" ) )     return Cond_PortalStage( self, 2, "NW_TAVERN_TO_FOREST_02" );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER2" ) )    return Cond_PortalStage( self, 3, "NW_TAVERNE_TROLLAREA_14" );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTALINTER2" ) )          return Cond_PortalStage( self, 4, "NW_TROLLAREA_PATH_58" );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER3" ) )    return Cond_PortalStage( self, 5, "NW_TROLLAREA_PATH_47" );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTALINTERWEITER4" ) )    return Cond_PortalStage( self, 6, "NW_TROLLAREA_RUINS_02" );
+    if( NameIs( n, "DIA_ADDON_LARES_ARRIVEDPORTAL" ) )                return Cond_PortalStage( self, 7, "NW_TROLLAREA_RUINS_41" );
+    if( NameIs( n, "DIA_ADDON_LARES_GOFORESTPRE" ) )                  return Cond_GoForestPre( self );
+    if( NameIs( n, "DIA_ADDON_LARES_GOFOREST" ) )                     return Cond_GoForest( self );
     return -1;
   }
 
@@ -362,7 +367,7 @@ namespace LaresFix {
 
   void __fastcall Hook_oCInfo_Info( oCInfo* _this ) {
     CheckScripts();
-    if( !g_enabled || !_this || !( _this->name == "DIA_LARES_GONOW" ) ) {
+    if( !g_enabled || !_this || !NameIs( _this->name, "DIA_LARES_GONOW" ) ) {
       Ivk_oCInfo_Info( _this );
       return;
     }
